@@ -40,6 +40,13 @@ the actions, or the extra. DeskClock hardcodes them.
 - The socket mode is 666 because the client is an app uid. SELinux is
   what limits the connection. Do not switch the client to a binder HAL
   domain just to avoid that.
+- `poweroffalarm_app` must be allowed to find `app_api_service`.
+  `app_domain()` does not grant that. Without it,
+  `ActivityThread.attach` crashes and the receiver never runs.
+- The app is `levelFrom=all`, so its process has MLS categories and the
+  daemon is `s0`. `poweroffalarm` is `mlstrustedsubject` and
+  `poweroffalarm_socket` is `mlstrustedobject`. Do not drop either, and
+  do not make the app `mlstrustedsubject`.
 
 ## Paths
 

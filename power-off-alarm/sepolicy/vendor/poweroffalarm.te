@@ -6,6 +6,9 @@
 type poweroffalarm, domain;
 type poweroffalarm_exec, exec_type, vendor_file_type, file_type;
 
+# connectto from a categorized app requires the server to be trusted.
+typeattribute poweroffalarm mlstrustedsubject;
+
 init_daemon_domain(poweroffalarm)
 
 allow poweroffalarm rtc_device:chr_file rw_file_perms;

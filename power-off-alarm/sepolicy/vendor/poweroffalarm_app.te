@@ -6,5 +6,9 @@
 type poweroffalarm_app, domain;
 app_domain(poweroffalarm_app)
 
+# app_domain() does not grant this. Without it ActivityThread.attach
+# cannot find ActivityManager, and the process dies before the receiver.
+allow poweroffalarm_app app_api_service:service_manager find;
+
 allow poweroffalarm_app poweroffalarm_socket:sock_file write;
 allow poweroffalarm_app poweroffalarm:unix_stream_socket connectto;

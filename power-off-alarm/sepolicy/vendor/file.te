@@ -4,4 +4,6 @@
 #
 
 type poweroffalarm_data_file, file_type, data_file_type;
-type poweroffalarm_socket, file_type;
+# Apps run with user categories. The socket is s0, so a write is an MLS
+# denial unless the socket is trusted.
+type poweroffalarm_socket, file_type, mlstrustedobject;
