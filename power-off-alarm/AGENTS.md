@@ -18,6 +18,7 @@ the actions, or the extra. DeskClock hardcodes them.
 
 ## Rules
 
+- This component supports both downstream and mainline kernels intentionally.
 - The app does not open the RTC or `/mnt/vendor/persist`. The daemon does
   the RTC ioctl. A coredomain app cannot be given the persist file.
 - Program the RTC from the wall-clock delta added to the RTC's own
