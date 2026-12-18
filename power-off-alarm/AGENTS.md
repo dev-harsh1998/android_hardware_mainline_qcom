@@ -47,6 +47,8 @@ the actions, or the extra. DeskClock hardcodes them.
   daemon is `s0`. `poweroffalarm` is `mlstrustedsubject` and
   `poweroffalarm_socket` is `mlstrustedobject`. Do not drop either, and
   do not make the app `mlstrustedsubject`.
+- Clearing the RTC alarm must pass a valid `rtc_time` with `enabled`
+  clear. A zeroed `rtc_time` is `EINVAL` in the RTC core.
 
 ## Paths
 

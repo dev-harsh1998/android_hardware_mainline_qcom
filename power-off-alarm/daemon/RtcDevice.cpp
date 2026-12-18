@@ -130,7 +130,11 @@ bool RtcDevice::SetAlarmSeconds(int64_t rtc_seconds) const {
 }
 
 bool RtcDevice::ClearAlarm() const {
+    // The RTC core rejects a zeroed rtc_time before the driver sees
+    // enabled. pm8xxx disables the alarm and then stores this time.
     struct rtc_wkalrm alarm = {};
+    alarm.time.tm_year = 70;
+    alarm.time.tm_mday = 1;
     if (ioctl(fd_.get(), RTC_WKALM_SET, &alarm) < 0) {
         PLOG(ERROR) << "RTC_WKALM_SET clear";
         return false;
