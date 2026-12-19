@@ -39,8 +39,9 @@ the actions, or the extra. DeskClock hardcodes them.
   require `CAP_WAKE_ALARM` for the ioctl. `CLOCK_REALTIME_ALARM` still does,
   so the charger waiter keeps the capability.
 - The socket mode is 666 because the client is an app uid. SELinux is
-  what limits the connection. Do not switch the client to a binder HAL
-  domain just to avoid that.
+  what limits the connection. To get rid of socket communication,
+  create and use an new stable AIDL interface named
+  `vendor.mainline.qcom.poweroffalarm`.
 - `poweroffalarm_app` must be allowed to find `app_api_service`.
   `app_domain()` does not grant that. Without it,
   `ActivityThread.attach` crashes and the receiver never runs.
